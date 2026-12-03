@@ -1,0 +1,30 @@
+.migalha{max-width:1280px;margin:18px auto 0;padding:0 20px;font-size:12px;color:var(--cinza)}
+.migalha a:hover{color:var(--roxo)}
+.k-hero{background:#0d0d0d;color:#fff;text-align:center;padding:70px 20px 60px;margin-top:14px;position:relative;overflow:hidden}
+.k-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(147,58,147,.55),transparent 60%)}
+.k-hero *{position:relative}
+.k-selo{display:inline-block;border:1px solid #c9a45c;color:#e3c98f;font-size:11px;letter-spacing:.2em;padding:7px 16px;border-radius:30px;margin-bottom:22px}
+.k-hero h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(46px,8vw,96px);letter-spacing:.12em;line-height:1}
+.k-hero p{max-width:640px;margin:18px auto 28px;color:#ccc;line-height:1.7}
+.chips{max-width:1280px;margin:30px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{border:1px solid var(--borda);border-radius:30px;padding:9px 16px;font-size:13px;font-weight:600;background:#fff}
+.chips button.on{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.chips.tipos button{font-size:12px;padding:7px 13px}
+.contagem{text-align:center;color:var(--cinza);font-size:13px;margin-top:16px}
+.col-topo{display:flex;gap:18px;align-items:center;margin-bottom:24px;padding:22px;border-radius:18px;background:var(--roxo-claro)}
+.col-topo .bola{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600}
+.col-topo h2{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.col-topo small{display:inline-block;background:#fff;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--roxo);text-transform:uppercase;letter-spacing:.06em;margin-left:8px;vertical-align:middle}
+.col-topo p{color:#444;font-size:14px;line-height:1.6;margin-top:4px}
+.k-foto{aspect-ratio:1;display:grid;place-items:center;position:relative;background:linear-gradient(160deg,#fafafa,#eee)}
+.k-foto img{width:100%;height:100%;object-fit:cover}
+.frasco{width:34%;height:62%;border-radius:14px 14px 10px 10px;position:relative;display:grid;place-items:center;box-shadow:inset -8px 0 14px rgba(0,0,0,.18),0 12px 20px rgba(0,0,0,.12)}
+.frasco:before{content:"";position:absolute;top:-14%;left:28%;width:44%;height:16%;background:#222;border-radius:6px 6px 0 0}
+.frasco span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.2em;font-weight:600}
+.frasco.kit{width:60%;height:44%;border-radius:10px}
+.frasco.kit:before{display:none}
+.frasco.kit span{writing-mode:horizontal-tb;transform:none}
+.etq{position:absolute;top:12px;left:12px;background:#fff;border-radius:20px;padding:4px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--roxo)}
+.card .tam{font-size:12px;color:var(--cinza);min-height:16px}
+.aviso{max-width:1280px;margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--cinza);text-align:center;line-height:1.6}
+.card select.tom{width:100%;padding:8px;border:1px solid var(--borda);border-radius:10px;font:inherit;font-size:12px;background:#fff}

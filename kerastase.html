@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kérastase - Renovece Distribuidora</title>
+<meta name="description" content="Produtos Kérastase na Renovece Distribuidora, representante credenciada. Todas as coleções: Première, Nutritive, Genesis, Blond Absolu, Elixir Ultime e mais.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/marca.css">
+</head>
+<body>
+<div id="topo-site"></div>
+
+<div class="migalha"><a href="index.html">Início</a> › <a href="marcas.html">Nossas marcas</a> › Kérastase</div>
+
+<section class="k-hero">
+  <span class="k-selo">REPRESENTANTE CREDENCIADO</span>
+  <h1>KÉRASTASE</h1>
+  <p>A Renovece é representante credenciada Kérastase. Encontre aqui todas as coleções da marca e faça seu pedido direto com a nossa equipe, com atendimento especial para salões e profissionais.</p>
+  <a class="btn zap" href="#">Fazer pedido no WhatsApp</a>
+</section>
+
+<div class="chips" id="chipsCol"></div>
+<div class="chips tipos" id="chipsTipo"></div>
+<p class="contagem" id="contagem"></p>
+
+<main id="colecoes"></main>
+
+<p class="aviso">Kérastase é marca registrada da L'Oréal. Produtos originais, vendidos pela Renovece Distribuidora como representante credenciada. Linhas e tamanhos podem mudar conforme a disponibilidade: confirme pelo WhatsApp.</p>
+
+<div id="rodape-site"></div>
+
+<script src="dados.js"></script>
+<script src="comum.js"></script>
+<script src="kerastase-dados.js"></script>
+<script>
+const K = KERASTASE;
+const TIPOS = ["Shampoo","Condicionador","Máscara","Sérum","Óleo","Leave-in","Protetor térmico","Finalizador","Tratamento","Kit"];
+function tipoDe(n){ const s=n.toLowerCase();
+  if(/^(kit|dupla|ritual|duo|magic night duo|tratamento completo)|shampoo e condicionador/.test(s)) return "Kit";
+  if(s.startsWith('refil shampoo')||s.startsWith('shampoo')) return "Shampoo";
+  if(s.startsWith('condicionador')) return "Condicionador";
+  if(s.startsWith('máscara')) return "Máscara";
+  if(s.startsWith('sérum')) return "Sérum";
+  if(s.startsWith('óleo')||s.startsWith('perfume')) return "Óleo";
+  if(s.startsWith('leave')) return "Leave-in";
+  if(s.startsWith('protetor')) return "Protetor térmico";
+  if(/^(spray|gel|pomada|gloss)/.test(s)) return "Finalizador";
+  return "Tratamento"; }
+const curto = n => n.replace(/^(Refil )?(Shampoo Hidratante|Shampoo|Condicionador|Máscara de Tratamento|Máscara|Sérum Noturno|Sérum|Óleo|Leave-in Anti-Frizz|Leave-In|Leave-in|Protetor Térmico|Spray Sérum|Spray Ativador|Spray|Gel|Pomada|Gloss Capilar|Tratamento|Perfume em Óleo|Perfume de Cabelo)\s*/i,'').replace(/^Kérastase\s*/,'');
+
+const lista = K.produtos.map(([c,n,t,img])=>({c,n,t,img,tipo:tipoDe(n)}));
+let fCol = "", fTipo = "", fBusca = "";
+
+chipsCol.innerHTML = `<button class="on" data-c="">Todas as coleções</button>` +
+  Object.entries(K.colecoes).map(([id,c])=>`<button data-c="${id}">${esc(c.nome)}</button>`).join('');
+chipsTipo.innerHTML = `<button class="on" data-t="">Todos os tipos</button>` +
+  TIPOS.filter(t=>lista.some(p=>p.tipo===t)).map(t=>`<button data-t="${t}">${t}</button>`).join('');
+chipsCol.onclick = e => { const b=e.target.closest('button'); if(!b) return; fCol=b.dataset.c;
+  chipsCol.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); desenhar(); };
+chipsTipo.onclick = e => { const b=e.target.closest('button'); if(!b) return; fTipo=b.dataset.t;
+  chipsTipo.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); desenhar(); };
+function filtrar(q){ fBusca=q.toLowerCase().trim(); desenhar(); }
+
+function card(p){ const col=K.colecoes[p.c];
+  const foto = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`
+    : `<div class="frasco ${p.tipo==='Kit'?'kit':''}" style="background:${col.cor}"><span>${esc(col.nome.toUpperCase())}</span></div>`;
+  return `<article class="card">
+    <div class="k-foto">${foto}<span class="etq">${p.tipo}</span></div>
+    <div class="info">
+      <h3>${esc(p.n)}</h3>
+      <div class="tam">${p.t?esc(p.t):''}</div>
+      <div class="preco">Consulte</div>
+      <a class="btn roxo" target="_blank" rel="noopener" href="${zap('Olá! Quero pedir o produto Kérastase: '+p.n+(p.t?' ('+p.t+')':''))}">Pedir</a>
+    </div></article>`; }
+
+function desenhar(){
+  const vis = lista.filter(p=>(!fCol||p.c===fCol)&&(!fTipo||p.tipo===fTipo)&&(!fBusca||(p.n+' '+K.colecoes[p.c].nome).toLowerCase().includes(fBusca)));
+  contagem.textContent = `${vis.length} produto${vis.length===1?'':'s'}`;
+  colecoes.innerHTML = Object.entries(K.colecoes).map(([id,c])=>{
+    const ps = vis.filter(p=>p.c===id); if(!ps.length) return '';
+    return `<section class="linha" id="${id}">
+      <div class="col-topo"><span class="bola" style="background:${c.cor}">${esc(c.nome[0])}</span>
+        <div><h2>${esc(c.nome)}<small>${esc(c.para)}</small></h2><p>${esc(c.texto)}</p></div></div>
+      <div class="grade">${ps.map(card).join('')}</div></section>`; }).join('') ||
+    '<p class="contagem">Nenhum produto encontrado. Fale com a gente no WhatsApp!</p>';
+}
+const h = location.hash.slice(1); if(K.colecoes[h]){ fCol=h; chipsCol.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c===h)); }
+desenhar();
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nossas marcas - Renovece Distribuidora</title>
+<meta name="description" content="Marcas distribuídas pela Renovece Distribuidora.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<style>
+.m-hero{background:linear-gradient(135deg,var(--roxo-esc),var(--roxo));color:#fff;text-align:center;padding:64px 20px}
+.m-hero h1{font-size:clamp(30px,4.5vw,52px);font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.m-hero p{max-width:620px;margin:14px auto 0;opacity:.92;line-height:1.7}
+.marcas{max-width:1100px;margin:56px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.marca{border-radius:20px;overflow:hidden;border:1px solid var(--borda);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.marca:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(147,58,147,.2)}
+.marca .capa{height:200px;display:grid;place-items:center;text-align:center;line-height:1.05;background:#0d0d0d;color:#fff;font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:600;letter-spacing:.14em;position:relative}
+.marca .capa:after{content:attr(data-selo);position:absolute;bottom:16px;font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:.2em;color:#e3c98f}
+.marca .info{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.marca p{color:#555;font-size:14px;line-height:1.6;flex:1}
+.marca.breve .capa{background:var(--roxo-claro);color:var(--roxo);font-family:Montserrat,sans-serif;font-size:18px;letter-spacing:.06em}
+.marca.breve .capa:after{display:none}
+</style>
+</head>
+<body>
+<div id="topo-site"></div>
+
+<section class="m-hero">
+  <h1>Nossas marcas</h1>
+  <p>Trabalhamos com marcas profissionais de tratamento capilar, com produtos originais e atendimento especializado para salões e profissionais da beleza.</p>
+</section>
+
+<div class="marcas">
+  <a class="marca" href="kerastase.html">
+    <div class="capa" data-selo="REPRESENTANTE CREDENCIADO">KÉRASTASE</div>
+    <div class="info">
+      <h3>Kérastase</h3>
+      <p>Alta performance em tratamento capilar: Première, Nutritive, Genesis, Blond Absolu, Elixir Ultime e todas as outras coleções.</p>
+      <span class="btn roxo" style="text-align:center">Ver produtos</span>
+    </div>
+  </a>
+  <a class="marca" href="alfaparf.html">
+    <div class="capa" data-selo="DISTRIBUIDOR CREDENCIADO" style="font-size:34px">ALFAPARF<br>MILANO</div>
+    <div class="info">
+      <h3>Alfaparf Milano</h3>
+      <p>Tratamento, coloração e styling profissional italiano: Semi di Lino, Lights Co, Benvoleo, Evolution of the Color, Blondera e mais.</p>
+      <span class="btn roxo" style="text-align:center">Ver produtos</span>
+    </div>
+  </a>
+  <a class="marca" href="truss.html">
+    <div class="capa" data-selo="DISTRIBUIDOR CREDENCIADO" style="font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.3em">TRUSS</div>
+    <div class="info">
+      <h3>Truss</h3>
+      <p>Tratamento profissional brasileiro: Uso Obrigatório, Nutri Infusion, Blond Revolution, Frizz Zero, Equilibrium Scalp e mais.</p>
+      <span class="btn roxo" style="text-align:center">Ver produtos</span>
+    </div>
+  </a>
+  <a class="marca breve zap" href="#">
+    <div class="capa">+ marcas em breve</div>
+    <div class="info">
+      <h3>Procurando outra marca?</h3>
+      <p>Fale com a nossa equipe e consulte a disponibilidade de outras marcas profissionais.</p>
+      <span class="btn roxo" style="text-align:center">Falar no WhatsApp</span>
+    </div>
+  </a>
+</div>
+
+<div id="rodape-site"></div>
+<script src="dados.js"></script>
+<script src="comum.js"></script>
+</body>
+</html>

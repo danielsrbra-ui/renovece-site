@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renovece Distribuidora - Produtos profissionais para os cabelos</title>
+<meta name="description" content="Renovece Distribuidora: produtos profissionais para tratamento capilar.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+.mh{border-radius:18px;overflow:hidden;border:1px solid var(--borda);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.mh:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(147,58,147,.18)}
+.mh-capa{height:170px;display:grid;place-items:center;text-align:center;background:#0d0d0d;color:#fff;font-size:26px;font-weight:700;letter-spacing:.12em;line-height:1.1}
+.mh-todas{background:var(--roxo);font-size:20px;letter-spacing:.04em}
+.mh b{padding:14px;text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--roxo)}
+</style>
+</head>
+<body>
+
+<div id="topo-site"></div>
+
+<section class="slider" aria-label="Destaques">
+  <div class="slides" id="slides"></div>
+  <button class="seta e" onclick="ir(atual-1)" aria-label="Anterior">‹</button>
+  <button class="seta d" onclick="ir(atual+1)" aria-label="Próximo">›</button>
+  <div class="dots" id="dots"></div>
+</section>
+
+<div class="vant">
+  <div><span class="c">✦</span><span><b>Uso profissional</b>Linhas para salão</span></div>
+  <div><span class="c">⚡</span><span><b>Pedido rápido</b>Direto no WhatsApp</span></div>
+  <div><span class="c">🚚</span><span><b>Entrega</b>Consulte sua região</span></div>
+  <div><span class="c">💜</span><span><b>Atendimento</b>Suporte ao profissional</span></div>
+</div>
+
+<section class="linha" id="marcas-home">
+  <h2 class="titulo">Nossas marcas</h2>
+  <div class="grade marcas-home">
+    <a class="mh" href="kerastase.html"><span class="mh-capa" style="font-family:'Cormorant Garamond',serif">KÉRASTASE</span><b>Representante credenciado</b></a>
+    <a class="mh" href="alfaparf.html"><span class="mh-capa">ALFAPARF<br>MILANO</span><b>Distribuidor credenciado</b></a>
+    <a class="mh" href="truss.html"><span class="mh-capa" style="letter-spacing:.3em">TRUSS</span><b>Distribuidor credenciado</b></a>
+    <a class="mh" href="marcas.html"><span class="mh-capa mh-todas">Ver todas<br>as marcas</span><b>Nossas marcas</b></a>
+  </div>
+</section>
+
+<main id="vitrines"></main>
+
+<section class="sobre" id="sobre">
+  <div class="in">
+    <img src="img/logo.png" alt="Renovece">
+    <div>
+      <h2>Nossa história</h2>
+      <p>Tudo começou com a busca pela fórmula ideal e o propósito de ser muito mais do que uma marca de cosméticos: cuidar das pessoas, renovar sua autoestima e valorizar sua beleza única. Desde 2012, investimos em qualidade, tecnologia e ativos selecionados para atender à diversidade dos cabelos brasileiros.</p>
+      <a class="btn roxo" href="sobre.html">Conheça nossa história</a>
+    </div>
+  </div>
+</section>
+
+<div id="rodape-site"></div>
+
+<script src="dados.js"></script>
+<script src="comum.js"></script>
+<script>
+// slider
+slides.innerHTML = D.banners.map(b => `
+  <div class="slide" ${b.img?`style="background-image:url('${esc(b.img)}')"`:''}>
+    <div class="txt"><h2>${esc(b.titulo)}</h2><p>${esc(b.texto)}</p>
+    <a class="btn" href="${b.link==='whats'?zap():esc(b.link)}" ${b.link==='whats'?'target="_blank"':''}>${esc(b.botao)}</a></div>
+    ${b.img?'':'<img class="marca" src="img/logo.png" alt="">'}
+  </div>`).join('');
+dots.innerHTML = D.banners.map((_,i)=>`<button aria-label="Banner ${i+1}" onclick="ir(${i})"></button>`).join('');
+let atual = 0, timer;
+function ir(n){ atual = (n + D.banners.length) % D.banners.length;
+  slides.style.transform = `translateX(-${atual*100}%)`;
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on', i===atual));
+  clearInterval(timer); timer = setInterval(()=>ir(atual+1), 5000); }
+ir(0);
+
+// vitrines
+vitrines.innerHTML = D.linhas.filter(l=>!/\[EDITAR\]/.test(l.nome)).map((l,i) => `
+  <section class="linha" id="linha-${i+1}">
+    <h2 class="titulo">${esc(limpa(l.nome))}</h2>
+    <div class="grade">${l.produtos.map(p => `
+      <article class="card" data-busca="${esc((p.nome+' '+l.nome).toLowerCase())}">
+        <div class="foto">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">`:'<img class="ph" src="img/logo.png" alt="">'}</div>
+        <div class="info">
+          <h3>${esc(p.nome)}</h3>
+          <div class="preco">${p.preco?esc(p.preco):'Consulte'}</div>
+          <div class="parc">${p.preco?'Pedido pelo WhatsApp':'Preço para profissionais'}</div>
+          <a class="btn roxo" target="_blank" rel="noopener" href="${zap('Olá! Quero saber sobre: '+p.nome)}">Comprar</a>
+        </div>
+      </article>`).join('')}
+    </div>
+  </section>`).join('');
+
+function filtrar(q){ q=q.toLowerCase().trim();
+  document.querySelectorAll('.card').forEach(c=>c.style.display=!q||c.dataset.busca.includes(q)?'':'none');
+  document.querySelectorAll('section.linha').forEach(s=>s.style.display=[...s.querySelectorAll('.card')].some(c=>c.style.display!=='none')?'':'none'); }
+
+ligarZap();
+</script>
+</body>
+</html>
