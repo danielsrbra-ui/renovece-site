@@ -6,5 +6,6 @@ git add -A
 git commit -m "Atualiza site"
 git push
 echo.
-echo Pronto! Em 1-2 minutos o site atualiza em https://danielsrbra-ui.github.io/renovece-site/
+echo Pronto! Em 1-2 minutos o site atualiza em https://renovecedistribuidora.com.br
 pause
+
