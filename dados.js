@@ -3,20 +3,15 @@
 //  Tudo que está com "[EDITAR]" é texto de exemplo: troque pelo real.
 // =====================================================================
 const RENOVECE = {
-  whatsapp: "5500000000000",            // [EDITAR] DDI+DDD+número, só dígitos
+  // E-mail que recebe os cadastros do formulário (cadastro.html)
+  formEmail: "",
   email: "contato@renovecedistribuidora.com.br",
   instagram: "https://instagram.com/",  // [EDITAR]
   cidade: "[EDITAR] Cidade - UF",
   cnpj: "[EDITAR] 00.000.000/0001-00",
 
-  // Banners do topo (troque "img" por uma foto em img/ quando tiver)
-  banners: [
-    { titulo: "Renove seus cabelos", texto: "Tratamento profissional com a qualidade Renovece.", botao: "Ver as marcas", link: "marcas.html", img: "" },
-    { titulo: "Distribuidora para salões", texto: "Condições especiais para profissionais da beleza.", botao: "Falar no WhatsApp", link: "whats", img: "" },
-    { titulo: "Linha completa de tratamento", texto: "Shampoo, máscara, finalizadores e muito mais.", botao: "Conhecer", link: "marcas.html", img: "" }
-  ],
 
-  // Linhas de produtos. preco: "" mostra "Consulte" e o botão vira WhatsApp.
+  // Linhas de produtos. preco: "" mostra "Consulte"; o botão abre o cadastro com o produto.
   linhas: [
     { nome: "[EDITAR] Linha Reconstrução", produtos: [
       { nome: "Shampoo Reconstrutor 300mL", preco: "", img: "" },

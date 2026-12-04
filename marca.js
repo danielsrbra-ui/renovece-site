@@ -24,7 +24,7 @@ document.getElementById('k-hero').innerHTML = `
   <span class="k-selo">DISTRIBUIDOR CREDENCIADO</span>
   <h1 style="font-family:${K.fonte||'inherit'}">${esc(K.titulo||K.nome.toUpperCase())}</h1>
   <p>${esc(K.intro)}</p>
-  <a class="btn zap" href="#">Fazer pedido no WhatsApp</a>`;
+  <a class="btn" href="cadastro.html">Cadastre seu salão</a>`;
 document.getElementById('migalha-nome').textContent = K.nome;
 document.getElementById('aviso').textContent = K.aviso;
 
@@ -40,7 +40,7 @@ chipsTipo.onclick = e => { const b=e.target.closest('button'); if(!b) return; fT
 window.filtrar = q => { fBusca=q.toLowerCase().trim(); desenhar(); };
 
 function card(p, i){ const col=K.grupos[p.g];
-  const foto = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`
+  const foto = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
     : `<div class="frasco ${p.tipo==='Kit'?'kit':''}" style="background:${col.cor}"><span>${esc((col.curto||col.nome).toUpperCase())}</span></div>`;
   const tons = p.tons ? `<select class="tom" data-i="${i}"><option value="">${p.tons.length} tons — escolha</option>${p.tons.map(t=>`<option>${esc(t)}</option>`).join('')}</select>` : '';
   return `<article class="card">
@@ -49,9 +49,9 @@ function card(p, i){ const col=K.grupos[p.g];
       <h3>${esc(p.n)}</h3>
       <div class="tam">${esc(p.t)}</div>${tons}
       <div class="preco">Consulte</div>
-      <a class="btn roxo pedir" data-i="${i}" target="_blank" rel="noopener" href="#">Pedir</a>
+      <a class="btn roxo pedir" data-i="${i}" href="#">Solicitar</a>
     </div></article>`; }
-function msg(p, tom){ return zap(`Olá! Quero pedir o produto ${K.nome}: ${p.n}${p.t?' ('+p.t+')':''}${tom?' — tom '+tom:''}`); }
+function msg(p, tom){ return pedido(`${K.nome}: ${p.n}${p.t?' ('+p.t+')':''}${tom?' — tom '+tom:''}`); }
 
 function desenhar(){
   const vis = lista.map((p,i)=>({...p,i})).filter(p=>(!fCol||p.g===fCol)&&(!fTipo||p.tipo===fTipo)&&(!fBusca||(p.n+' '+K.grupos[p.g].nome+' '+(p.tons||[]).join(' ')).toLowerCase().includes(fBusca)));
@@ -62,11 +62,11 @@ function desenhar(){
       <div class="col-topo"><span class="bola" style="background:${c.cor}">${esc(c.nome[0])}</span>
         <div><h2>${esc(c.nome)}<small>${esc(c.para)}</small></h2><p>${esc(c.texto)}</p></div></div>
       <div class="grade">${ps.map(p=>card(p,p.i)).join('')}</div></section>`; }).join('') ||
-    '<p class="contagem">Nenhum produto encontrado. Fale com a gente no WhatsApp!</p>';
+    '<p class="contagem">Nenhum produto encontrado. <a href="cadastro.html" style="color:var(--roxo);font-weight:700">Fale com a nossa equipe</a>.</p>';
   colecoes.querySelectorAll('a.pedir').forEach(a=>{ const p=lista[a.dataset.i]; a.href=msg(p,''); });
   colecoes.querySelectorAll('select.tom').forEach(s=>s.onchange=()=>{ const p=lista[s.dataset.i];
     s.closest('.info').querySelector('a.pedir').href=msg(p,s.value); });
 }
 const h = location.hash.slice(1); if(K.grupos[h]){ fCol=h; chipsCol.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c===h)); }
-desenhar(); ligarZap();
+desenhar();
 })();

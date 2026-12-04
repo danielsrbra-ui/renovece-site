@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro recebido - Renovece Distribuidora</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<style>
+.ok{min-height:70vh;display:grid;place-items:center;padding:70px 20px;background:radial-gradient(900px 500px at 50% -10%,var(--roxo-claro),#fff 70%)}
+.ok .box{max-width:640px;text-align:center}
+.selo{width:96px;height:96px;margin:0 auto 26px;border-radius:50%;background:linear-gradient(135deg,var(--roxo),var(--roxo-esc));display:grid;place-items:center;box-shadow:0 18px 40px rgba(147,58,147,.35);animation:pulo .7s cubic-bezier(.2,1.4,.4,1) both}
+.selo svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:traco .5s .45s ease forwards}
+@keyframes pulo{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes traco{to{stroke-dashoffset:0}}
+.ok .sub-titulo{margin:0 auto 30px}
+.proximos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 34px;text-align:left}
+.proximos div{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:16px;font-size:13.5px;color:var(--cinza);line-height:1.5}
+.proximos b{display:block;color:var(--preto);font-size:14px;margin-bottom:4px}
+.ok .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){.proximos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="topo-site"></div>
+<section class="ok"><div class="box">
+  <div class="selo"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <span class="rotulo">Cadastro recebido</span>
+  <h1 class="titulo" id="ola">Obrigado pelo seu cadastro!</h1>
+  <p class="sub-titulo">Que bom ter você com a gente. Nossa equipe comercial já recebeu seus dados e vai entrar em contato em breve para apresentar o catálogo e as condições para o seu salão.</p>
+  <div class="proximos">
+    <div><b>1. Análise</b>Conferimos os dados do salão e o CNPJ.</div>
+    <div><b>2. Contato</b>Um consultor fala com você pelo telefone ou e-mail.</div>
+    <div><b>3. Parceria</b>Você recebe a tabela profissional e faz seu pedido.</div>
+  </div>
+  <div class="acoes"><a class="btn roxo" href="marcas.html">Conhecer as marcas</a><a class="btn contorno" href="index.html">Voltar ao início</a></div>
+</div></section>
+<div id="rodape-site"></div>
+<script src="dados.js"></script>
+<script src="comum.js"></script>
+<script>
+const n = sessionStorage.getItem('renovece_nome');
+if(n) ola.textContent = `Obrigado, ${n}!`;
+</script>
+</body>
+</html>

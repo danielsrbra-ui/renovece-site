@@ -3,104 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Renovece Distribuidora - Produtos profissionais para os cabelos</title>
-<meta name="description" content="Renovece Distribuidora: produtos profissionais para tratamento capilar.">
+<title>Quem Somos - Renovece Distribuidora | Cosméticos profissionais para salões</title>
+<meta name="description" content="Renovece Distribuidora: conectamos salões e profissionais da beleza às melhores linhas profissionais — Kérastase, Alfaparf Milano e Truss — com atendimento próximo e reposição ágil.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
 <style>
-.mh{border-radius:18px;overflow:hidden;border:1px solid var(--borda);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.mh:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(147,58,147,.18)}
-.mh-capa{height:170px;display:grid;place-items:center;text-align:center;background:#0d0d0d;color:#fff;font-size:26px;font-weight:700;letter-spacing:.12em;line-height:1.1}
-.mh-todas{background:var(--roxo);font-size:20px;letter-spacing:.04em}
-.mh b{padding:14px;text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--roxo)}
+:root{--lilas-bg:#F7F5FA;--grafite:#1E1B24}
+body{color:var(--grafite)}
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:#2a0f2c}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(58,14,62,.94) 0%,rgba(94,31,97,.82) 38%,rgba(147,58,147,.35) 66%,rgba(147,58,147,0) 100%)}
+.hero .in{position:relative;z-index:2;max-width:1280px;margin:auto;padding:90px 24px;width:100%}
+.hero .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;padding:9px 16px;border-radius:40px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,4.6vw,60px);line-height:1.06;letter-spacing:-.03em;max-width:720px;margin:22px 0 20px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#f3c6f3,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(16px,1.35vw,19px);line-height:1.7;max-width:600px;color:#f0e3f1}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero .btn.roxo{background:#c04fc0;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.hero .btn.roxo:hover{background:#d25ed2}
+.hero .selos{display:flex;gap:26px;flex-wrap:wrap;margin-top:46px;font-size:13px;color:#e9d6ea}
+.hero .selos b{display:block;color:#fff;font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+.essencia{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.essencia p{font-size:17px;line-height:1.8;color:#4a4450;margin-bottom:16px}
+.mosaico{position:relative;height:560px}
+.mosaico img{position:absolute;object-fit:cover;border-radius:24px;box-shadow:var(--sombra-forte)}
+.mosaico .m1{left:0;top:0;width:62%;height:78%}
+.mosaico .m2{right:0;bottom:0;width:52%;height:62%;border:8px solid #fff}
+.mosaico .selo{position:absolute;left:8%;bottom:6%;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:var(--sombra-forte);display:flex;gap:12px;align-items:center;font-size:13px;color:var(--cinza);max-width:250px}
+.mosaico .selo b{display:block;font-family:var(--display);font-size:24px;color:var(--roxo);letter-spacing:-.02em}
+.numeros{background:var(--lilas-bg);border-radius:28px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;border:1px solid var(--borda)}
+.numeros>div{padding:34px 28px;position:relative}
+.numeros>div+div:before{content:"";position:absolute;left:0;top:28px;bottom:28px;width:1px;background:#e3dbe8}
+.numeros b{display:block;font-family:var(--display);font-size:clamp(22px,2.1vw,30px);font-weight:800;letter-spacing:-.03em;color:var(--roxo);line-height:1.1;margin-bottom:10px}
+.numeros span{font-size:14.5px;line-height:1.6;color:#57505c}
+.pilares{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pilar{background:#fff;border-radius:16px;padding:30px 26px;border:1px solid var(--borda);box-shadow:0 1px 2px rgba(40,10,45,.04),0 10px 30px rgba(60,15,70,.06);transition:transform .3s,box-shadow .3s}
+.pilar:hover{transform:translateY(-6px);box-shadow:var(--sombra-forte)}
+.pilar .ic{width:54px;height:54px;border-radius:14px;background:var(--roxo-claro);display:grid;place-items:center;margin-bottom:20px}
+.pilar h3{font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px;line-height:1.3}
+.pilar p{font-size:14.5px;line-height:1.7;color:#5b5460}
+.marcas-home{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mh{position:relative;border-radius:24px;overflow:hidden;background:#141016;color:#fff;display:flex;flex-direction:column;min-height:420px;transition:transform .3s,box-shadow .3s}
+.mh:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(30,10,35,.3)}
+.mh .vitrine{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:34px 20px 0;background:radial-gradient(120% 80% at 50% 100%,rgba(192,79,192,.5),transparent 70%)}
+.mh .vitrine span{width:34%;aspect-ratio:1;background:#fff;border-radius:18px;margin:0 -4%;box-shadow:0 14px 30px rgba(0,0,0,.35);display:grid;place-items:center;overflow:hidden;transition:transform .35s}
+.mh .vitrine span:nth-child(2){width:40%;z-index:2;transform:translateY(-14px)}
+.mh:hover .vitrine span:nth-child(1){transform:rotate(-6deg) translateX(-6px)}
+.mh:hover .vitrine span:nth-child(3){transform:rotate(6deg) translateX(6px)}
+.mh .vitrine img{width:100%;height:100%;object-fit:contain;padding:8%}
+.mh .txt{padding:26px 26px 28px;position:relative;z-index:3}
+.mh .nome{font-size:30px;letter-spacing:.14em;font-weight:600;line-height:1}
+.mh small{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.18em;color:#e3c98f}
+.mh .ver{display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:700;font-size:14px;color:#f3c6f3}
+.todas{text-align:center;margin-top:34px}
+.diversidade{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.retrato{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:#eee}
+.retrato img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.retrato:hover img{transform:scale(1.05)}
+.retrato figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;color:#3b3540}
+.retrato figcaption b{display:block;color:var(--roxo);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.apoio{max-width:760px;margin:36px auto 0;text-align:center;font-size:18px;line-height:1.75;color:#4a4450}
+.mvv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mvv>div{background:#fff;border-radius:18px;padding:30px;border:1px solid var(--borda);border-top:4px solid var(--roxo)}
+.mvv>div:nth-child(2){border-top-color:#c04fc0}
+.mvv>div:nth-child(3){border-top-color:#d96fb8}
+.mvv h3{font-family:var(--display);font-size:20px;font-weight:800;margin-bottom:12px;letter-spacing:-.01em}
+.mvv p{font-size:15px;line-height:1.75;color:#57505c}
+.mvv ul{list-style:none;display:grid;gap:10px}
+.mvv li{display:flex;gap:10px;font-size:15px;color:#57505c}
+.mvv li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#d96fb8;margin-top:8px}
+.traj{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.ano-big{background:linear-gradient(140deg,var(--roxo-esc),var(--roxo));color:#fff;border-radius:26px;padding:40px;position:sticky;top:110px}
+.ano-big b{display:block;font-family:var(--display);font-size:84px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.ano-big span{opacity:.85;font-size:15px}
+.ano-big .linha-t{display:flex;justify-content:space-between;gap:16px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-size:13px}
+.ano-big .linha-t strong{display:block;font-family:var(--display);font-size:26px}
+.traj p{font-size:16.5px;line-height:1.8;color:#4a4450;margin-bottom:16px}
+.compromissos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.compromissos div{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:18px 20px;font-size:14px;line-height:1.6;color:#57505c}
+.compromissos b{display:block;color:var(--grafite);font-size:15px;margin-bottom:4px}
+details.politica{margin-top:26px;border:1px solid var(--borda);border-radius:16px;padding:18px 22px;background:#fff}
+details.politica summary{cursor:pointer;font-weight:700;font-family:var(--display);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.politica summary::-webkit-details-marker{display:none}
+details.politica summary:after{content:"+";font-size:22px;color:var(--roxo);transition:transform .2s}
+details.politica[open] summary:after{transform:rotate(45deg)}
+details.politica p{font-size:15px;margin:14px 0 0}
+.cta-final{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(115deg,#4a154d 0%,var(--roxo) 55%,#c04fc0 100%);color:#fff;display:grid;grid-template-columns:1.2fr .8fr;min-height:380px}
+.cta-final .txt{padding:56px 50px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.cta-final h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,3vw,42px);line-height:1.1;letter-spacing:-.03em;margin-bottom:16px}
+.cta-final p{font-size:17px;line-height:1.7;color:#f2e2f3;max-width:520px}
+.cta-final .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.cta-final .foto{position:relative}
+.cta-final .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.cta-final .btn.branco{background:#fff;color:var(--roxo)}
+.cta-final .btn.branco:hover{background:#fbeefb}
+.creditos{font-size:11px;color:#a59cab;text-align:center;padding:14px 20px 0}
+.creditos a{text-decoration:underline}
+@media(max-width:1000px){
+  .essencia,.traj,.cta-final{grid-template-columns:1fr}
+  .essencia{gap:40px}
+  .mosaico{height:440px}
+  .numeros,.pilares,.diversidade{grid-template-columns:1fr 1fr}
+  .numeros>div:nth-child(3):before{display:none}
+  .marcas-home,.mvv{grid-template-columns:1fr}
+  .ano-big{position:static}
+  .cta-final .foto{height:240px;order:-1}
+  .cta-final .foto img{-webkit-mask-image:linear-gradient(0deg,transparent,#000 40%);mask-image:linear-gradient(0deg,transparent,#000 40%)}
+  .cta-final .txt{padding:30px 26px 40px}
+  .hero:before{background:linear-gradient(90deg,rgba(58,14,62,.95),rgba(94,31,97,.85) 60%,rgba(147,58,147,.55))}
+}
+@media(max-width:560px){
+  .numeros,.pilares,.diversidade,.compromissos{grid-template-columns:1fr}
+  .numeros>div+div:before{left:28px;right:28px;top:0;bottom:auto;width:auto;height:1px}
+  .numeros>div:nth-child(3):before{display:block}
+  .mosaico{height:380px}
+}
 </style>
 </head>
 <body>
-
 <div id="topo-site"></div>
 
-<section class="slider" aria-label="Destaques">
-  <div class="slides" id="slides"></div>
-  <button class="seta e" onclick="ir(atual-1)" aria-label="Anterior">‹</button>
-  <button class="seta d" onclick="ir(atual+1)" aria-label="Próximo">›</button>
-  <div class="dots" id="dots"></div>
-</section>
-
-<div class="vant">
-  <div><span class="c">✦</span><span><b>Uso profissional</b>Linhas para salão</span></div>
-  <div><span class="c">⚡</span><span><b>Pedido rápido</b>Direto no WhatsApp</span></div>
-  <div><span class="c">🚚</span><span><b>Entrega</b>Consulte sua região</span></div>
-  <div><span class="c">💜</span><span><b>Atendimento</b>Suporte ao profissional</span></div>
-</div>
-
-<section class="linha" id="marcas-home">
-  <h2 class="titulo">Nossas marcas</h2>
-  <div class="grade marcas-home">
-    <a class="mh" href="kerastase.html"><span class="mh-capa" style="font-family:'Cormorant Garamond',serif">KÉRASTASE</span><b>Representante credenciado</b></a>
-    <a class="mh" href="alfaparf.html"><span class="mh-capa">ALFAPARF<br>MILANO</span><b>Distribuidor credenciado</b></a>
-    <a class="mh" href="truss.html"><span class="mh-capa" style="letter-spacing:.3em">TRUSS</span><b>Distribuidor credenciado</b></a>
-    <a class="mh" href="marcas.html"><span class="mh-capa mh-todas">Ver todas<br>as marcas</span><b>Nossas marcas</b></a>
+<!-- 1. Hero -->
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=2000&q=75&auto=format&fit=crop" alt="Cabeleireira finalizando o cabelo de uma cliente em um salão iluminado" fetchpriority="high">
+  <div class="in">
+    <span class="tag">QUEM SOMOS • RENOVECE DISTRIBUIDORA</span>
+    <h1>Muito além de entregar produtos: <em>impulsionamos salões e especialistas da beleza.</em></h1>
+    <p>Conectamos cabeleireiros, coloristas, terapeutas capilares e gestores de salão às melhores linhas profissionais do mercado, com suporte próximo, reposição ágil e condições pensadas para a rotina real da cadeira.</p>
+    <div class="ctas">
+      <a class="btn roxo" href="cadastro.html">Falar com um consultor <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn claro" href="#marcas-home">Conhecer nossas linhas</a>
+    </div>
+    <div class="selos"><div><b>Desde 2012</b>no mercado da beleza</div><div><b>3 marcas</b>profissionais de referência</div><div><b>400+</b>produtos no catálogo</div></div>
   </div>
 </section>
 
-<main id="vitrines"></main>
-
-<section class="sobre" id="sobre">
-  <div class="in">
-    <img src="img/logo.png" alt="Renovece">
-    <div>
-      <h2>Nossa história</h2>
-      <p>Tudo começou com a busca pela fórmula ideal e o propósito de ser muito mais do que uma marca de cosméticos: cuidar das pessoas, renovar sua autoestima e valorizar sua beleza única. Desde 2012, investimos em qualidade, tecnologia e ativos selecionados para atender à diversidade dos cabelos brasileiros.</p>
-      <a class="btn roxo" href="sobre.html">Conheça nossa história</a>
+<!-- 2. Essência -->
+<section class="secao" id="historia">
+  <div class="essencia">
+    <div class="surge">
+      <span class="rotulo">Nossa essência</span>
+      <h2 class="titulo">Nascemos para fortalecer quem <em>transforma autoestima</em> todos os dias</h2>
+      <p>A Renovece Distribuidora surgiu com um propósito claro: profissionalizar e simplificar o abastecimento de salões de beleza e profissionais autônomos. Sabemos que, por trás de cada atendimento impecável, existe a necessidade de produtos de alta performance, entrega confiável e um parceiro comercial que entende a rotina do salão.</p>
+      <p>Trabalhamos lado a lado com profissionais que atendem toda a diversidade da beleza brasileira — dos fios lisos e loiros platinados aos ondulados, cacheados e crespos — oferecendo curadoria técnica, agilidade no pedido e atendimento humano de verdade.</p>
+    </div>
+    <div class="mosaico surge">
+      <img class="m1" src="https://images.unsplash.com/photo-1712213396688-c6f2d536671f?w=900&q=75&auto=format&fit=crop" alt="Profissional aplicando coloração com papel alumínio" loading="lazy">
+      <img class="m2" src="https://images.unsplash.com/photo-1656473040206-53753fbbc767?w=700&q=75&auto=format&fit=crop" alt="Cliente sorrindo com cachos definidos" loading="lazy">
+      <div class="selo"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#933a93" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z"/></svg><div><b>Beleza real</b>para todas as texturas</div></div>
     </div>
   </div>
+</section>
+
+<!-- 3. Números -->
+<div class="secao" style="padding-top:0">
+  <div class="numeros surge">
+    <div><b>100% Foco Profissional</b><span>Curadoria dedicada a salões, barbearias e especialistas.</span></div>
+    <div><b>Reposição Ágil</b><span>Separação e envio rápido para seu estoque nunca parar.</span></div>
+    <div><b>Atendimento Consultivo</b><span>Suporte direto da nossa equipe para montar o pedido ideal.</span></div>
+    <div><b>Beleza Plural</b><span>Soluções completas para todas as curvaturas, químicas e tratamentos.</span></div>
+  </div>
+</div>
+
+<!-- 4. Diferenciais -->
+<section class="fundo-creme"><div class="secao">
+  <div class="cabeca surge"><span class="rotulo">Diferenciais</span><h2 class="titulo">Por que salões escolhem a <em>Renovece</em>?</h2></div>
+  <div class="pilares">
+    <div class="pilar surge"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#933a93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><h3>Curadoria de alta performance</h3><p>Selecionamos linhas reconhecidas pelos resultados reais no lavatório e na finalização, garantindo segurança técnica para o profissional e encantamento para a cliente.</p></div>
+    <div class="pilar surge"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#933a93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Condições comerciais inteligentes</h3><p>Tabelas exclusivas para CNPJ, MEI e profissionais da beleza, permitindo maior margem de lucro nos serviços e na revenda home care.</p></div>
+    <div class="pilar surge"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#933a93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><h3>Logística rápida e segura</h3><p>Processo de pedido descomplicado e entrega ágil para que você não perca agendamentos por falta de produto.</p></div>
+    <div class="pilar surge"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#933a93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg></span><h3>Parceria próxima e humana</h3><p>Nada de atendimento robótico. Nossa equipe ajuda você a escolher os itens certos conforme o perfil do seu público.</p></div>
+  </div>
+</div></section>
+
+<!-- Nossas linhas (antiga seção Produtos) -->
+<section class="secao" id="marcas-home">
+  <div class="cabeca surge"><span class="rotulo">Nossas linhas</span><h2 class="titulo">Marcas profissionais que <em>entregam resultado</em></h2><p class="sub-titulo">Representante credenciado Kérastase e distribuidor credenciado Alfaparf Milano e Truss. Produtos originais, com procedência garantida.</p></div>
+  <div class="marcas-home">
+    <a class="mh surge" href="kerastase.html">
+      <div class="vitrine"><span><img src="https://www.kerastase.com.br/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/pt_BR/dwccbd9ae3/2025/KRBR3474637212568/shampoo-kerastase-premiere-bain-decalcifiant-reparateur.jpg?sw=400&sh=400&sm=fit" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><img src="https://www.kerastase.com.br/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/pt_BR/dwc4820672/2024/KRBR00260/KRBR3474637215132/oleo-kerastase-elixir-ultime-lhuile-originale.jpg?sw=400&sh=400&sm=fit" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><img src="https://www.kerastase.com.br/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-kerastase-master-catalog/pt_BR/dwb315083c/2025/KRBR3474637283384/shampoo-kerastase-gloss-absolu-bain-hydra-glaze-elle.jpg?sw=400&sh=400&sm=fit" alt="" loading="lazy" referrerpolicy="no-referrer"></span></div>
+      <div class="txt"><div class="nome" style="font-family:var(--serif)">KÉRASTASE</div><small>REPRESENTANTE CREDENCIADO</small><span class="ver">Ver produtos →</span></div>
+    </a>
+    <a class="mh surge" href="alfaparf.html">
+      <div class="vitrine"><span><img src="https://cdn.prod.alfaparfmilanopro.com/small_akeneo_alfaparfmilano_semi_di_lino_moisture_nutritive_mask_pf018414_01_24a37eb860.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><img src="https://cdn.prod.alfaparfmilanopro.com/small_akeneo_alfaparfmilano_semi_di_lino_sublime_cristalli_liquidi_alfaparf_milano_pf030040_01_899e57a973.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><img src="https://cdn.prod.alfaparfmilanopro.com/small_akeneo_alfaparfmilano_sdl_lightsco_glowshampoo_pf029669_01_6df67cbf6e.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span></div>
+      <div class="txt"><div class="nome" style="font-size:24px">ALFAPARF MILANO</div><small>DISTRIBUIDOR CREDENCIADO</small><span class="ver">Ver produtos →</span></div>
+    </a>
+    <a class="mh surge" href="truss.html">
+      <div class="vitrine"><span><img src="https://cdn.gbmedia.com.br/images/w_1500,f_webp,fl_progressive,q_auto:eco,w_400,h_400/dpr_1.0/v1/imagens/product/49284/9f6ca1d4-ae3e-46d5-b942-93aea0c2c443-truss-net-mask-mascara-capilar-550g.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><img src="https://cdn.gbmedia.com.br/images/w_1500,f_webp,fl_progressive,q_auto:eco,w_400,h_400/dpr_1.0/v1/imagens/product/Z59426/7eff89e4-5049-457f-818a-cbe81ae84dd0-z59426-truss-3d-uso-obrigatorio-reconstrutor-spray-260.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span><img src="https://cdn.gbmedia.com.br/images/w_1500,f_webp,fl_progressive,q_auto:eco,w_400,h_400/dpr_1.0/v1/imagens/product/4531/b32a003b-cfc1-4b01-af5c-d243b3c98c66-4531.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></span></div>
+      <div class="txt"><div class="nome" style="letter-spacing:.32em;font-weight:800">TRUSS</div><small>DISTRIBUIDOR CREDENCIADO</small><span class="ver">Ver produtos →</span></div>
+    </a>
+  </div>
+  <div class="todas"><a class="btn contorno" href="marcas.html">Ver todas as marcas</a></div>
+</section>
+
+<!-- 5. Diversidade -->
+<section class="fundo-creme"><div class="secao">
+  <div class="cabeca surge"><span class="rotulo">Beleza real</span><h2 class="titulo">Cada textura, <em>um cuidado</em> diferente</h2></div>
+  <div class="diversidade">
+    <figure class="retrato surge"><img src="https://images.unsplash.com/photo-1632765866070-3fadf25d3d5b?w=700&q=75&auto=format&fit=crop" alt="Mulher de cabelo crespo volumoso" loading="lazy"><figcaption><b>Crespos e cacheados</b>Tratamento, definição e saúde para crespos e cacheados.</figcaption></figure>
+    <figure class="retrato surge"><img src="https://images.unsplash.com/photo-1678567535515-e23d231697a1?w=700&q=75&auto=format&fit=crop" alt="Mulher de cabelos longos ondulados" loading="lazy"><figcaption><b>Ondulados e longos</b>Nutrição profunda, alinhamento e brilho espelhado.</figcaption></figure>
+    <figure class="retrato surge"><img src="https://images.unsplash.com/photo-1545331358-b42a8f65e525?w=700&q=75&auto=format&fit=crop" alt="Mulher de corte curto loiro platinado" loading="lazy"><figcaption><b>Cor e loiros</b>Coloração, descoloração e proteção da fibra.</figcaption></figure>
+    <figure class="retrato surge"><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=700&q=75&auto=format&fit=crop" alt="Cabeleireira atendendo cliente no lavatório" loading="lazy"><figcaption><b>No salão</b>Performance profissional do lavatório à finalização.</figcaption></figure>
+  </div>
+  <p class="apoio surge">Cada cliente que senta na sua cadeira tem uma história, uma textura e uma necessidade única. Nossa missão é garantir que você tenha sempre o produto certo em mãos para entregar resultados extraordinários.</p>
+</div></section>
+
+<!-- 6. Missão, visão e valores -->
+<section class="secao" id="missao">
+  <div class="cabeca surge"><span class="rotulo">O que nos move</span><h2 class="titulo">Missão, visão e valores</h2></div>
+  <div class="mvv">
+    <div class="surge"><h3>Missão</h3><p>Fornecer cosméticos e soluções profissionais de alta qualidade com agilidade, transparência e atendimento próximo, impulsionando o crescimento financeiro e técnico dos salões parceiros.</p></div>
+    <div class="surge"><h3>Visão</h3><p>Ser a distribuidora referência em confiança, curadoria e relacionamento para profissionais da beleza que buscam excelência e resultados consistentes.</p></div>
+    <div class="surge"><h3>Valores</h3><ul><li>Ética comercial</li><li>Respeito ao profissional</li><li>Valorização da beleza real e diversa</li><li>Agilidade na entrega</li><li>Parceria de longo prazo</li></ul></div>
+  </div>
+</section>
+
+<!-- Trajetória, socioambiental e política (antiga página Sobre) -->
+<section class="fundo-creme" id="onde"><div class="secao">
+  <div class="traj">
+    <div class="ano-big surge"><span>Nossa trajetória começou em</span><b>2012</b><div class="linha-t"><div><strong>14 anos</strong>de mercado</div><div><strong>Brasil</strong>atendimento a salões</div></div></div>
+    <div>
+      <span class="rotulo">Nossa trajetória</span>
+      <h2 class="titulo">Mais de uma década renovando o <em>cuidado capilar</em></h2>
+      <p>Tudo começou com a busca pela fórmula ideal e o propósito de ser muito mais do que uma empresa de cosméticos: cuidar das pessoas, renovar sua autoestima e valorizar a beleza única de cada um.</p>
+      <p>Desde 2012, investimos em qualidade, tecnologia e parcerias sólidas para atender à diversidade dos cabelos brasileiros. Ao longo desses 14 anos, evoluímos nossa estrutura, ampliamos o portfólio e conquistamos a confiança de profissionais exigentes em todo o país.</p>
+      <div class="compromissos" id="socioambiental">
+        <div><b>Qualidade e segurança</b>Produtos originais, eficazes e alinhados às melhores práticas do setor.</div>
+        <div><b>Atuação consciente</b>Processos responsáveis que equilibram performance e menor impacto ambiental.</div>
+        <div><b>Respeito às pessoas</b>Relações éticas com colaboradores, fornecedores, parceiros e clientes.</div>
+        <div><b>Futuro sustentável</b>Uso consciente de recursos e descarte adequado de embalagens.</div>
+      </div>
+      <details class="politica" id="politica"><summary>Política comercial</summary>
+        <p>Para proteger o consumidor, assegurar a procedência de cada item e valorizar o trabalho dos nossos parceiros, mantemos uma política comercial clara para a revenda de produtos na internet, inclusive em marketplaces.</p>
+        <p>Para saber mais ou se tornar um parceiro oficial, <a href="cadastro.html" style="color:var(--roxo);font-weight:700">cadastre seu salão</a> e nossa equipe entra em contato.</p>
+      </details>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7. CTA final -->
+<section class="secao">
+  <div class="cta-final surge">
+    <div class="txt">
+      <h2>Pronto para abastecer seu salão com condições especiais?</h2>
+      <p>Cadastre-se como profissional e nossa equipe comercial entra em contato para enviar o catálogo completo e as condições exclusivas para o seu salão.</p>
+      <div class="ctas"><a class="btn branco" href="cadastro.html">Solicitar tabela profissional</a><a class="btn claro" href="marcas.html">Explorar produtos</a></div>
+    </div>
+    <div class="foto"><img src="https://images.unsplash.com/photo-1707720531504-ce087725861a?w=1000&q=75&auto=format&fit=crop" alt="Cabeleireira atendendo cliente no salão" loading="lazy"></div>
+  </div>
+  <p class="creditos">Fotos ilustrativas: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. Imagens de produtos: materiais oficiais das marcas.</p>
 </section>
 
 <div id="rodape-site"></div>
-
 <script src="dados.js"></script>
 <script src="comum.js"></script>
 <script>
-// slider
-slides.innerHTML = D.banners.map(b => `
-  <div class="slide" ${b.img?`style="background-image:url('${esc(b.img)}')"`:''}>
-    <div class="txt"><h2>${esc(b.titulo)}</h2><p>${esc(b.texto)}</p>
-    <a class="btn" href="${b.link==='whats'?zap():esc(b.link)}" ${b.link==='whats'?'target="_blank"':''}>${esc(b.botao)}</a></div>
-    ${b.img?'':'<img class="marca" src="img/logo.png" alt="">'}
-  </div>`).join('');
-dots.innerHTML = D.banners.map((_,i)=>`<button aria-label="Banner ${i+1}" onclick="ir(${i})"></button>`).join('');
-let atual = 0, timer;
-function ir(n){ atual = (n + D.banners.length) % D.banners.length;
-  slides.style.transform = `translateX(-${atual*100}%)`;
-  [...dots.children].forEach((d,i)=>d.classList.toggle('on', i===atual));
-  clearInterval(timer); timer = setInterval(()=>ir(atual+1), 5000); }
-ir(0);
-
-// vitrines
-vitrines.innerHTML = D.linhas.filter(l=>!/\[EDITAR\]/.test(l.nome)).map((l,i) => `
-  <section class="linha" id="linha-${i+1}">
-    <h2 class="titulo">${esc(limpa(l.nome))}</h2>
-    <div class="grade">${l.produtos.map(p => `
-      <article class="card" data-busca="${esc((p.nome+' '+l.nome).toLowerCase())}">
-        <div class="foto">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">`:'<img class="ph" src="img/logo.png" alt="">'}</div>
-        <div class="info">
-          <h3>${esc(p.nome)}</h3>
-          <div class="preco">${p.preco?esc(p.preco):'Consulte'}</div>
-          <div class="parc">${p.preco?'Pedido pelo WhatsApp':'Preço para profissionais'}</div>
-          <a class="btn roxo" target="_blank" rel="noopener" href="${zap('Olá! Quero saber sobre: '+p.nome)}">Comprar</a>
-        </div>
-      </article>`).join('')}
-    </div>
-  </section>`).join('');
-
-function filtrar(q){ q=q.toLowerCase().trim();
-  document.querySelectorAll('.card').forEach(c=>c.style.display=!q||c.dataset.busca.includes(q)?'':'none');
-  document.querySelectorAll('section.linha').forEach(s=>s.style.display=[...s.querySelectorAll('.card')].some(c=>c.style.display!=='none')?'':'none'); }
-
-ligarZap();
+// links antigos (sobre.html#...) chegam aqui com a âncora: abre a política se for o caso
+if(location.hash==='#politica') document.getElementById('politica').open = true;
 </script>
 </body>
 </html>
